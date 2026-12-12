@@ -42,9 +42,16 @@ class WPAM_Pages_AffiliatesRegister extends WPAM_Pages_PublicPage
                         if($vr->getIsValid()){
                             $form_validated = true;
                         }
+                        //Addons (e.g. Google reCAPTCHA) return a non-empty error message to block the submission.
                         $output = apply_filters( 'wpam_validate_registration_form_submission', '', $request);
+                        $submission_error = '';
                         if(!empty($output)){
                             $form_validated = false;
+                            $submission_error = $output;
+                            if(!is_string($submission_error) || $submission_error == 'error'){
+                                //Older addon versions return the bare string 'error'. Show a generic message for those.
+                                $submission_error = __('Your application could not be submitted. Please check the form and try again.', 'affiliates-manager');
+                            }
                         }
 			if ($form_validated) {
 				$model = $affiliateHelper->getNewAffiliate();
@@ -114,14 +121,14 @@ class WPAM_Pages_AffiliatesRegister extends WPAM_Pages_PublicPage
 				return new WPAM_Pages_TemplateResponse('affiliate_application_submitted');
 			} 
 			else {
-				return $this->getForm( $affiliateFields, $request, $vr );
+				return $this->getForm( $affiliateFields, $request, $vr, $submission_error );
 			}
 		}
 		//else
 		return $this->getForm($affiliateFields);
 	}
 
-	protected function getForm($affiliateFields, $request = null, ?WPAM_Validation_ValidatorResult $validationResult = null)
+	protected function getForm($affiliateFields, $request = null, ?WPAM_Validation_ValidatorResult $validationResult = null, $submissionError = '')
 	{
 		add_action('wp_footer', array( $this, 'onFooter' ) );
 		//
@@ -138,6 +145,9 @@ class WPAM_Pages_AffiliatesRegister extends WPAM_Pages_PublicPage
 		}
 		if ($validationResult !== null) {
 			$response->viewData['validationResult'] = $validationResult;
+		}
+		if (!empty($submissionError)) {
+			$response->viewData['submissionError'] = $submissionError;
 		}
 		$response->viewData['affiliateFields'] = $affiliateFields;
 		$response->viewData['tnc'] = $tncBuilder->build();

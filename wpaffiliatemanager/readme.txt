@@ -4,7 +4,7 @@ Donate link: https://wpaffiliatemanager.com/
 Tags: affiliate, affiliate marketing, affiliates, affiliate program, woocommerce
 Requires at least: 6.5
 Requires PHP: 7.4
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 2.9.57
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -194,6 +194,9 @@ View screenshots in the following page:
 https://wpaffiliatemanager.com/screen-shots/
 
 == Changelog ==
+
+= 2.9.58 =
+- The affiliate registration form now shows the error message returned by an addon (for example, Google reCAPTCHA) when it blocks the submission. Before, the form was just shown again with no message.
 
 = 2.9.57 =
 - Fixed a PHP 8 fatal error when awarding a commission to an affiliate with no commission type set. The commission is now 0 and a warning is written to the debug log. Thanks to Th0masL.

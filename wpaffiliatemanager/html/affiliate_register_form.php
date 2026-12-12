@@ -28,6 +28,11 @@ if(get_option(WPAM_PluginConfig::$EnableRegFormAnchor) == 1){
 }
 ?>
 <div id="wpam-reg-form">
+<?php
+if(isset($this->viewData['submissionError']) && !empty($this->viewData['submissionError'])){
+    echo '<div class="wpam_form_errors wpam-reg-submission-error">'.wp_kses_post($this->viewData['submissionError']).'</div>';
+}
+?>
 <form action="<?php echo $form_action; ?>" method="post" id="mainForm" class="pure-form pure-form-stacked">
     <?php wp_nonce_field('wpam_reg_submit'); ?>
 		<?php _e( '* Required fields', 'affiliates-manager' ) ?><br /><br />
