@@ -68,6 +68,19 @@ class WPAM_Commission_Tracking {
             $creditAmount = round($creditAmount, 2);
             //checking to see if "Disable Own Referrals" option is enabled
             if(get_option(WPAM_PluginConfig::$DisableOwnReferrals) == 1){
+                //Check the buyer's WP user ID first (the billing email can be changed freely at checkout).
+                //Integrations can pass it as $args['user_id']. Otherwise use the logged-in user, but only on a front-end request
+                //(in wp-admin the current user is the admin who processes the order, not the buyer).
+                $buyer_user_id = 0;
+                if (isset($args['user_id']) && is_numeric($args['user_id'])) {
+                    $buyer_user_id = (int) $args['user_id'];
+                } else if (!is_admin() && !isset($args['manual_comm_amount'])) {
+                    $buyer_user_id = get_current_user_id();
+                }
+                if ($buyer_user_id > 0 && !empty($affiliate->userId) && (int) $affiliate->userId === $buyer_user_id) {
+                    WPAM_Logger::log_debug('The buyer (WP user ID: '.$buyer_user_id.') is the referrer (affiliate id: '.$affiliate->affiliateId.') so this sale is not eligible for generating any commission.', 4);
+                    return;
+                }
                 if (!empty($buyer_email)) {
                     if (wpam_check_if_buyer_is_referrer($aff_id, $buyer_email)) {
                         WPAM_Logger::log_debug('The buyer ('.$buyer_email.') is the referrer (affiliate id: '.$aff_id.') so this sale is not eligible for generating any commission.', 4);

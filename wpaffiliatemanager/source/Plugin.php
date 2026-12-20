@@ -556,6 +556,7 @@ class WPAM_Plugin {
         if(isset($buyer_email) && !empty($buyer_email)){
             $args['email'] = $buyer_email;
         }
+        $args['user_id'] = $order->get_customer_id(); //Buyer's WP user ID (0 for guest checkout). Used by the "Disable Own Referrals" check.
         $args['currency']= $currency;
         $args['integration'] = 'woocommerce';
         $args['comm_override'] = '1';
