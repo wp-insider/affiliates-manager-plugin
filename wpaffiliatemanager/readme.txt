@@ -5,7 +5,7 @@ Tags: affiliate, affiliate marketing, affiliates, affiliate program, woocommerce
 Requires at least: 6.5
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 2.9.58
+Stable tag: 2.9.59
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,9 +195,11 @@ https://wpaffiliatemanager.com/screen-shots/
 
 == Changelog ==
 
+= 2.9.59 =
+- "Disable Own Referrals" now also compares the buyer's WordPress user account with the affiliate's account, not only the email address. Before, a logged-in affiliate could earn a commission on their own purchase by entering a different billing email at checkout. The WooCommerce integration uses the order's customer account. Other integrations can pass the buyer's user ID as user_id in the commission data.
+
 = 2.9.58 =
 - The affiliate registration form now shows the error message returned by an addon (for example, Google reCAPTCHA) when it blocks the submission. Before, the form was just shown again with no message.
-- "Disable Own Referrals" now also compares the buyer's WordPress user account with the affiliate's account, not only the email address. Before, a logged-in affiliate could earn a commission on their own purchase by entering a different billing email at checkout. The WooCommerce integration uses the order's customer account. Other integrations can pass the buyer's user ID as user_id in the commission data.
 
 = 2.9.57 =
 - Fixed a PHP 8 fatal error when awarding a commission to an affiliate with no commission type set. The commission is now 0 and a warning is written to the debug log. Thanks to Th0masL.
